@@ -81,23 +81,40 @@ main{
     line-height:1.7;
 }
 
-/* Borde */
+#hazard-border {
+    --size: 15px;
 
-#hazard-border{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999999;
 
-    --size:0px;
+    /* ESTADO INICIAL: GRIS */
+    background: repeating-linear-gradient(
+        45deg,
+        #555 0 15px,
+        #333 15px 30px
+    );
 
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    z-index:999999;
+    /* Solo deja visible el borde */
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
 
-    background:
-        repeating-linear-gradient(
-            -45deg,
-            #000 0 20px,
-            #FFD400 20px 40px
-        );
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    padding: var(--size);
+}
+
+/* NUEVO: ESTADO CARGADO: AMARILLO Y NEGRO */
+#hazard-border.cargado {
+    background: repeating-linear-gradient(
+        45deg,
+        #ffd400 0 15px,
+        #111 15px 30px
+    );
+}
 
     /* Solo deja visible el borde */
 
@@ -130,12 +147,21 @@ main{
     pointer-events:none;
     z-index:999999;
 
-    background:
-        repeating-linear-gradient(
-            -45deg,
-            #000 0 20px,
-            #FFD400 20px 40px
-        );
+/* Franjas grises durante la carga */
+background: repeating-linear-gradient(
+  45deg,
+  #555 0 15px,
+  #333 15px 30px
+);
+
+/* Colores originales después de cargar */
+#hazard-border.cargado {
+  background: repeating-linear-gradient(
+    45deg,
+    #ffd400 0 15px,
+    #111 15px 30px
+  );
+}
 
     /* Solo deja visible el borde */
 
@@ -506,6 +532,107 @@ audio {
 /* ad */
 </style>
 </head>
+
+<!-- █████ -->
+<!-- SKELETON EXTERNO -->
+
+<div id="skeleton-container">
+  <iframe id="skeleton-frame" title="Skeleton"></iframe>
+</div>
+
+<style>
+#skeleton-container {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #0f1219;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .5s ease, visibility .5s ease;
+}
+
+#skeleton-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+#skeleton-container.oculto {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#after-element {
+  display: none;
+}
+</style>
+
+<script>
+(() => {
+
+  const URL_HTML =
+    "https://raw.githubusercontent.com/SkeletonORACLE/AlertSK/refs/heads/main/index.html";
+
+  const container =
+    document.getElementById("skeleton-container");
+
+  const frame =
+    document.getElementById("skeleton-frame");
+
+  // Guardar automáticamente el título original
+  const tituloOriginal = document.title;
+
+  // Mostrar título fijo del esqueleto
+  document.title = "█████";
+
+  // Cargar el esqueleto externo
+  fetch(URL_HTML)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("HTTP " + response.status);
+      }
+      return response.text();
+    })
+    .then(html => {
+      frame.srcdoc = html;
+    })
+    .catch(error => {
+      console.error("Error cargando Skeleton:", error);
+    });
+
+  // Esperar a que termine la carga de la página original
+  window.addEventListener("load", () => {
+
+    // Recuperar automáticamente el título original
+    document.title = tituloOriginal;
+
+// Recuperar los colores originales de las franjas
+document.getElementById("hazard-border")?.classList.add("cargado");
+
+    // Ocultar el esqueleto
+    setTimeout(() => {
+      container.classList.add("oculto");
+    }, 200);
+
+    // Mostrar el anuncio cinco segundos después
+    setTimeout(() => {
+      const anuncio =
+        document.getElementById("after-element");
+
+      if (anuncio) {
+        anuncio.style.display = "block";
+      }
+    }, 5000);
+
+  }, { once: true });
+
+})();
+</script>
+
+<!-- █████ -->
+
 <body>
     
     <div id="hazard-border"></div>
@@ -516,7 +643,7 @@ audio {
   <div style="display: inline-block; margin-right: 10px;">
 <div style="width:15px; height:5px; background:#00f; display:inline-block; vertical-align:middle; position:relative;"><span style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:#ff7f00; font-size:12px; font-weight:bold; line-height:1; z-index:2;">!</span></div> <!-- Exclamation SPAN -->
     <span style="color:white; font-size:12px; vertical-align:middle; margin-left:5px;">Rendimiento</span>
-  </div> <!-- Alto, Point: 1.  Estándar, Point: 7 -->
+  </div> <!-- Alto, Point: 1.  Estándar, Point: 3 -->
 
 <!-- COLOR WDriver control -->
 <!-- onclick="alert('Se ejecutó FSDA (Full Self Driving Autopilot) para vehículos secundarios mediante Arduino.\n\nLa función WDriver no es compatible con vehículos secundarios.')" -->
@@ -771,7 +898,7 @@ UsersActivity: 10%</span>
       <img src="https://www.dropbox.com/scl/fi/nhaynjr0e6lu0zzpirxh9/SPRecauxO.svg?rlkey=3vpr760ggyz4b2ymgxbkkw79w&st=jl8ztuzp&raw=1" width="20" height="auto">
       <img src="https://www.dropbox.com/scl/fi/lz16j7swogxegxbaxzp0i/SPRecauxR.svg?rlkey=169vtfdsaan0vat1shmb158hf&st=ujtg0vvy&raw=1" width="20" height="auto">
       <img src="https://www.dropbox.com/scl/fi/divb0l0p0y635iytq3ywd/SPRecaux0.svg?rlkey=t1ebcnw555s612ffpjcpobqsa&st=77auh7y7&raw=1" width="20" height="auto"> -->
-      &nbsp;<font color="blue">76% ★</font></p>
+      &nbsp;<font color="blue">77% ★</font></p>
 
   <!-- Contenedor oculto de SVGs -->
   <div id="svg-container">
@@ -994,6 +1121,7 @@ UsersActivity: 10%</span>
 </audio> <!-- ☢️ -->
 
 <!-- Ad -->
+<div id="after-element">
 <details class="contenedor-script" open>
   <summary></summary>
 
@@ -1011,6 +1139,7 @@ UsersActivity: 10%</span>
 
   </div>
 </details>
+</div>
 <!-- /Ad -->
   <!-- PROGRAMADOR -->
   

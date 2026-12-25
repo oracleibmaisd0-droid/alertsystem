@@ -723,6 +723,10 @@ document.getElementById("hazard-border")?.classList.add("cargado");
     <div class="icono"></div>
     <span>WDriver no disponible.</span>
   </div>
+      <div id="wlocksecurity" class="alerta" data-icon="critical">
+    <div class="icono"></div>
+    <span>WDriver:<br><br>Colisión detectada. Sistema bloqueado por seguridad.<br>Compruebe el estado del vehículo y resetee el sistema cuando sea seguro.</span>
+  </div>
   <div id="wclimax" class="alerta" data-icon="critical">
     <div class="icono"></div>
     <span>WDriver no disponible en estos momentos por mal tiempo.<br><br>WDriver estará disponible cuando las condiciones climáticas mejoren.</span>
@@ -803,6 +807,10 @@ document.getElementById("hazard-border")?.classList.add("cargado");
     <div class="icono"></div>
     <span>WDriver:<br><br>Fuera del área de conexión.</span>
   </div>
+    <div id="werror" class="alerta" data-icon="caution">
+    <div class="icono"></div>
+    <span>WDriver:<br><br>Errores detectados en el sistema nativo del vehículo. Comprobación del sistema necesaria.</span>
+  </div>
    <div id="boostcollaps5" class="alerta" data-icon="caution">
     <div class="icono"></div>
     <span>WorkTasker:
@@ -823,7 +831,10 @@ Reinicie WorkTasker para rearmar el módulo.</span>
 <br>
 <h5>Pruebe reduciendo el proceso de tareas o habilitando una vía de proceso paralela para que el sistema ejecute las funciones de manera simultánea, habilitado sistemas de refrigeración homologada para evitar la exposición al calor, prolongando el tiempo de reposo del sistema para una mayor carga de energía y disponiendo fuentes de combustión para la misma. Si es posible, aumente el número de núcleos que estén disponibles en caso de ser necesario (compatible en rendimiento máximo).</h5></span>
   </div>
- 
+     <div id="processordeficient" class="alerta" data-icon="info">
+    <div class="icono"></div>
+    <span>Procesamiento deficiente. Optimice el procesamiento del sistema.<br>Comprobación del procesador necesaria.</span>
+  </div>
   <div id="wreserve" class="alerta" data-icon="info">
     <div class="icono"></div>
     <span>WDriver:<br><br>Zona excepcional reservada obligatoria.</span>
@@ -839,6 +850,10 @@ Reinicie WorkTasker para rearmar el módulo.</span>
   <div id="wUpdated" class="alerta" data-icon="ok">
     <div class="icono"></div>
     <span>WDriver:<br><br>Software actualizado.</span>
+  </div>
+      <div id="wreset" class="alerta" data-icon="ok">
+    <div class="icono"></div>
+    <span>WDriver:<br><br>Manual reset applied.</span>
   </div>
   <!-- CUALQUIER MENSAJE -->
   <p align="center"><font color="white">Alertas puntuales<br>______________________________</font></p>
@@ -1163,11 +1178,14 @@ UsersActivity: 10%</span>
       { id: "temperaturax", fechaHoraInicio: new Date('2025-01-01T00:00:00'), fechaHoraFin: new Date('2025-01-01T00:00:00') },
       { id: "temperaturaforce", fechaHoraInicio: new Date('2026-07-30T16:00:00'), fechaHoraFin: new Date('2026-08-01T15:00:00') },
       { id: "temperatura0", fechaHoraInicio: new Date('2025-01-01T00:00:00'), fechaHoraFin: new Date('2026-01-08T00:00:00') },
+      { id: "processordeficient", fechaHoraInicio: new Date('2026-12-25T14:00:00'), fechaHoraFin: new Date('2026-12-26T14:00:00') },
       { id: "wdisable", fechaHoraInicio: new Date('2025-01-01T00:00:00'), fechaHoraFin: new Date('2025-01-01T00:00:00') },
       { id: "weco", fechaHoraInicio: new Date('2026-09-07T18:00:00'), fechaHoraFin: new Date('2026-09-10T00:00:00') },
       { id: "wstop", fechaHoraInicio: new Date('2025-01-01T00:00:00'), fechaHoraFin: new Date('2025-01-01T00:00:00') },
+      { id: "wlocksecurity", fechaHoraInicio: new Date('2026-12-25T14:00:00'), fechaHoraFin: new Date('2026-12-26T14:00:00') },
       { id: "wstoptime", fechaHoraInicio: new Date('2026-10-09T00:00:00'), fechaHoraFin: new Date('2026-10-14T20:00:00') },
       { id: "wparcialstop", fechaHoraInicio: new Date('2025-01-01T00:00:00'), fechaHoraFin: new Date('2025-01-01T00:00:00') },
+      { id: "werror", fechaHoraInicio: new Date('2026-12-25T14:00:00'), fechaHoraFin: new Date('2026-12-26T14:00:00') },
       { id: "wclimal", fechaHoraInicio: new Date('2026-05-07T14:00:00'), fechaHoraFin: new Date('2026-05-08T00:00:00') },
       { id: "wclima", fechaHoraInicio: new Date('2025-01-01T00:00:00'), fechaHoraFin: new Date('2025-01-01T00:00:00') },
       { id: "wclimax", fechaHoraInicio: new Date('2025-01-01T00:00:00'), fechaHoraFin: new Date('2025-01-01T00:00:00') },
@@ -1184,6 +1202,7 @@ UsersActivity: 10%</span>
       { id: "wdont", fechaHoraInicio: new Date('2025-01-01T00:00:00'), fechaHoraFin: new Date('2025-01-01T00:00:00') },
       { id: "wUpdating", fechaHoraInicio: new Date('2026-02-15T00:00:00'), fechaHoraFin: new Date('2026-02-15T01:00:00') },
       { id: "wUpdated", fechaHoraInicio: new Date('2026-02-15T01:00:00'), fechaHoraFin: new Date('2026-02-16T01:00:00') },
+      { id: "wreset", fechaHoraInicio: new Date('2026-12-25T14:00:00'), fechaHoraFin: new Date('2026-12-26T14:00:00') },
       //CUALQUIER MENSAJE
       { id: "ANY", fechaHoraInicio: new Date('2026-10-24T19:00:00'), fechaHoraFin: new Date('2026-11-13T08:00:00') },
       { id: "ANY2", fechaHoraInicio: new Date('2026-10-04T00:00:00'), fechaHoraFin: new Date('2026-11-01T00:00:00') },
